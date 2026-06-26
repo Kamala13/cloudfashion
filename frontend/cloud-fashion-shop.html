@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shop — Cloud Fashion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#D4AF37; --gold-soft:#E8CD7A;
+    --maroon:#6D0F1A; --maroon-deep:#4a0a12;
+    --ivory:#FAF8F3; --white:#FFFFFF; --ink:#222222;
+    --hairline: rgba(109,15,26,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Poppins',sans-serif;}
+  h1,h2,h3{font-family:'Playfair Display',serif;}
+  .eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.08em;color:var(--maroon);font-size:1.05rem;}
+  a{text-decoration:none;}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(250,248,243,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline);}
+  .header-inner{max-width:1320px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--maroon);}
+  .logo span{color:var(--gold);}
+  .crumbs{max-width:1320px;margin:0 auto;padding:18px 32px 0;font-size:.78rem;color:#8a7a7a;}
+  .crumbs a{color:var(--maroon);}
+
+  .shop-head{max-width:1320px;margin:0 auto;padding:18px 32px 0;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;}
+  .shop-head h1{font-size:2rem;color:var(--maroon-deep);margin:4px 0 0;}
+  .result-count{font-size:.82rem;color:#7a6a6a;}
+  .sort-select{border:1px solid var(--hairline);background:#fff;padding:10px 16px;border-radius:6px;font-size:.82rem;color:var(--ink);}
+
+  .shop-layout{max-width:1320px;margin:0 auto;padding:30px 32px 90px;display:grid;grid-template-columns:260px 1fr;gap:36px;}
+
+  /* FILTERS */
+  .filters{border:1px solid var(--hairline);border-radius:14px;background:#fff;padding:24px;align-self:start;}
+  .filter-group{border-bottom:1px solid var(--hairline);padding-bottom:18px;margin-bottom:18px;}
+  .filter-group:last-child{border-bottom:none;margin-bottom:0;}
+  .filter-group h4{font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:var(--maroon-deep);margin:0 0 14px;}
+  .filter-opt{display:flex;align-items:center;gap:10px;font-size:.84rem;margin-bottom:10px;color:#4a4a4a;cursor:pointer;}
+  .filter-opt input{accent-color:var(--gold);}
+  .price-range{display:flex;align-items:center;gap:8px;}
+  .price-range input{width:100%;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .swatch-chip{border:1px solid var(--hairline);padding:6px 12px;border-radius:20px;font-size:.76rem;cursor:pointer;background:#fdf9ef;}
+  .swatch-chip.active{border-color:var(--gold);background:var(--gold);color:var(--maroon-deep);font-weight:600;}
+  .stars-filter{color:var(--gold);font-size:.85rem;cursor:pointer;margin-bottom:6px;}
+  .clear-btn{width:100%;text-align:center;font-size:.78rem;color:var(--maroon);border:1px solid var(--maroon);padding:10px;border-radius:6px;background:transparent;cursor:pointer;margin-top:6px;}
+
+  /* ACTIVE FILTER PILLS */
+  .active-pills{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px;}
+  .pill{background:#fff;border:1px solid var(--gold);border-radius:20px;padding:7px 14px;font-size:.78rem;display:flex;gap:8px;align-items:center;color:var(--maroon-deep);}
+  .pill span{cursor:pointer;color:var(--maroon);font-weight:600;}
+
+  /* GRID */
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .prod-card{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--hairline);transition:box-shadow .3s ease, transform .3s ease;}
+  .prod-card:hover{box-shadow:0 18px 40px rgba(109,15,26,0.12);transform:translateY(-4px);}
+  .prod-img{aspect-ratio:1;background:linear-gradient(150deg,#f7eedb,#ecd9ab);display:flex;align-items:center;justify-content:center;color:rgba(109,15,26,0.3);font-family:'Playfair Display',serif;font-size:1.5rem;position:relative;}
+  .discount-tag{position:absolute;top:12px;left:12px;background:var(--maroon-deep);color:#fff;font-size:.68rem;padding:5px 10px;border-radius:20px;letter-spacing:.03em;}
+  .wish-btn{position:absolute;top:12px;right:12px;background:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--maroon);box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+  .quick-view{position:absolute;bottom:-40px;left:12px;right:12px;background:rgba(74,10,18,0.92);color:#fff;text-align:center;padding:9px;font-size:.78rem;border-radius:6px;transition:bottom .3s ease;cursor:pointer;}
+  .prod-img:hover .quick-view{bottom:12px;}
+  .prod-body{padding:18px;}
+  .prod-name{font-size:.95rem;font-weight:500;margin:0 0 6px;}
+  .stars{color:var(--gold);font-size:.8rem;margin-bottom:8px;}
+  .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;}
+  .price{font-weight:600;color:var(--maroon-deep);}
+  .strike{color:#999;text-decoration:line-through;font-size:.82rem;}
+  .prod-actions{display:flex;gap:8px;}
+  .btn-sm-outline{flex:1;border:1px solid var(--maroon);background:transparent;color:var(--maroon);padding:9px;border-radius:4px;font-size:.78rem;cursor:pointer;transition:.3s;}
+  .btn-sm-outline:hover{background:var(--maroon);color:#fff;}
+  .btn-sm-gold{flex:1;border:none;background:var(--gold);color:var(--maroon-deep);padding:9px;border-radius:4px;font-size:.78rem;font-weight:600;cursor:pointer;}
+
+  .pagination{display:flex;justify-content:center;gap:10px;margin-top:50px;}
+  .page-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--hairline);background:#fff;display:flex;align-items:center;justify-content:center;font-size:.82rem;cursor:pointer;color:var(--ink);}
+  .page-btn.active{background:var(--maroon-deep);color:#fff;border-color:var(--maroon-deep);}
+
+  @media(max-width:960px){
+    .shop-layout{grid-template-columns:1fr;}
+    .filters{order:2;}
+    .prod-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:560px){
+    .prod-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Cloud <span>Fashion</span></div>
+    <div style="font-size:.85rem;color:var(--maroon);">🔍 &nbsp; ♡ &nbsp; ₹ &nbsp; 🛍</div>
+  </div>
+</header>
+
+<div class="crumbs"><a href="#">Home</a> / <a href="#">Shop</a> / Necklaces</div>
+
+<div class="shop-head">
+  <div>
+    <span class="eyebrow">All Jewellery</span>
+    <h1>Shop Collection</h1>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <span class="result-count">128 products found</span>
+    <select class="sort-select">
+      <option>Sort: Featured</option>
+      <option>Price: Low to High</option>
+      <option>Price: High to Low</option>
+      <option>Newest First</option>
+      <option>Top Rated</option>
+    </select>
+  </div>
+</div>
+
+<div class="shop-layout">
+
+  <aside class="filters">
+    <div class="filter-group">
+      <h4>Category</h4>
+      <label class="filter-opt"><input type="checkbox" checked> Necklaces</label>
+      <label class="filter-opt"><input type="checkbox"> Earrings</label>
+      <label class="filter-opt"><input type="checkbox"> Rings</label>
+      <label class="filter-opt"><input type="checkbox"> Bangles</label>
+      <label class="filter-opt"><input type="checkbox"> Bridal Collection</label>
+    </div>
+
+    <div class="filter-group">
+      <h4>Price Range</h4>
+      <div class="price-range">
+        <input type="range" min="0" max="100000">
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.76rem;color:#8a7a7a;margin-top:6px;">
+        <span>₹0</span><span>₹1,00,000+</span>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Material</h4>
+      <div class="chip-row">
+        <div class="swatch-chip active">Gold</div>
+        <div class="swatch-chip">Silver</div>
+        <div class="swatch-chip">Platinum</div>
+        <div class="swatch-chip">Diamond</div>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Occasion</h4>
+      <label class="filter-opt"><input type="checkbox"> Bridal</label>
+      <label class="filter-opt"><input type="checkbox"> Festival</label>
+      <label class="filter-opt"><input type="checkbox"> Daily Wear</label>
+      <label class="filter-opt"><input type="checkbox"> Gifting</label>
+    </div>
+
+    <div class="filter-group">
+      <h4>Customer Rating</h4>
+      <div class="stars-filter">★★★★★ & up</div>
+      <div class="stars-filter">★★★★☆ & up</div>
+      <div class="stars-filter">★★★☆☆ & up</div>
+    </div>
+
+    <div class="filter-group">
+      <label class="filter-opt"><input type="checkbox"> In Stock Only</label>
+    </div>
+
+    <button class="clear-btn">Clear All Filters</button>
+  </aside>
+
+  <div>
+    <div class="active-pills">
+      <div class="pill">Necklaces <span>✕</span></div>
+      <div class="pill">Gold <span>✕</span></div>
+      <div class="pill">4★ & up <span>✕</span></div>
+    </div>
+
+    <div class="prod-grid">
+      <!-- Card template repeated -->
+      <div class="prod-card">
+        <div class="prod-img">Necklace<div class="discount-tag">-12%</div><button class="wish-btn">♡</button><div class="quick-view">Quick View</div></div>
+        <div class="prod-body">
+          <p class="prod-name">Maharani Gold Necklace Set</p>
+          <div class="stars">★★★★★ (128)</div>
+          <div class="price-row"><span class="price">₹48,500</span><span class="strike">₹54,000</span></div>
+          <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">Necklace<button class="wish-btn">♡</button><div class="quick-view">Quick View</div></div>
+        <div class="prod-body">
+          <p class="prod-name">Kundan Bridal Choker</p>
+          <div class="stars">★★★★★ (89)</div>
+          <div class="price-row"><span class="price">₹62,900</span></div>
+          <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">Necklace<div class="discount-tag">-20%</div><button class="wish-btn">♡</button><div class="quick-view">Quick View</div></div>
+        <div class="prod-body">
+          <p class="prod-name">Temple Goddess Pendant Set</p>
+          <div class="stars">★★★★☆ (54)</div>
+          <div class="price-row"><span class="price">₹22,400</span><span class="strike">₹28,000</span></div>
+          <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">Necklace<button class="wish-btn">♡</button><div class="quick-view">Quick View</div></div>
+        <div class="prod-body">
+          <p class="prod-name">Layered Gold Chain Necklace</p>
+          <div class="stars">★★★★★ (162)</div>
+          <div class="price-row"><span class="price">₹31,200</span></div>
+          <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">Necklace<div class="discount-tag">-8%</div><button class="wish-btn">♡</button><div class="quick-view">Quick View</div></div>
+        <div class="prod-body">
+          <p class="prod-name">Ruby Studded Choker</p>
+          <div class="stars">★★★★☆ (41)</div>
+          <div class="price-row"><span class="price">₹55,800</span><span class="strike">₹60,600</span></div>
+          <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">Necklace<button class="wish-btn">♡</button><div class="quick-view">Quick View</div></div>
+        <div class="prod-body">
+          <p class="prod-name">Minimalist Gold Pendant</p>
+          <div class="stars">★★★★★ (97)</div>
+          <div class="price-row"><span class="price">₹14,900</span></div>
+          <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pagination">
+      <div class="page-btn active">1</div>
+      <div class="page-btn">2</div>
+      <div class="page-btn">3</div>
+      <div class="page-btn">→</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

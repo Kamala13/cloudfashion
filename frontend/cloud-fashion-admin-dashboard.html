@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard — Cloud Fashion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#D4AF37; --gold-soft:#E8CD7A;
+    --maroon:#6D0F1A; --maroon-deep:#4a0a12;
+    --ivory:#FAF8F3; --white:#FFFFFF; --ink:#222222;
+    --hairline: rgba(109,15,26,0.1);
+    --sidebar:#2a0a10;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Poppins',sans-serif;font-size:.88rem;}
+  h1,h2,h3{font-family:'Playfair Display',serif;}
+
+  .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh;}
+
+  /* SIDEBAR */
+  .sidebar{background:var(--sidebar);color:#d9c9c9;padding:24px 16px;}
+  .brand{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#fff;padding:0 8px 26px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:18px;}
+  .brand span{color:var(--gold-soft);}
+  .nav-section{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#8a7070;padding:14px 12px 8px;}
+  .nav-link{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;text-decoration:none;color:#d9c9c9;font-size:.84rem;margin-bottom:2px;}
+  .nav-link.active{background:var(--maroon);color:#fff;}
+  .nav-link:hover:not(.active){background:rgba(255,255,255,0.05);}
+
+  /* MAIN */
+  .main{padding:26px 32px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+  .topbar h1{font-size:1.5rem;color:var(--maroon-deep);margin:0;}
+  .topbar-right{display:flex;align-items:center;gap:16px;}
+  .search-bar{border:1px solid var(--hairline);border-radius:8px;padding:9px 16px;background:#fff;font-size:.82rem;width:220px;}
+  .admin-pill{background:#fff;border:1px solid var(--hairline);border-radius:30px;padding:6px 14px 6px 6px;display:flex;align-items:center;gap:8px;font-size:.8rem;}
+  .admin-pill .dot{width:26px;height:26px;border-radius:50%;background:linear-gradient(150deg,var(--gold-soft),var(--gold));}
+
+  /* STAT CARDS */
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:30px;}
+  .stat-card{background:#fff;border:1px solid var(--hairline);border-radius:14px;padding:20px;}
+  .stat-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+  .stat-icon{width:36px;height:36px;border-radius:9px;background:#fdf6e6;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;}
+  .stat-label{font-size:.76rem;color:#8a7a7a;margin-bottom:4px;}
+  .stat-value{font-size:1.5rem;font-weight:600;color:var(--maroon-deep);}
+  .stat-trend{font-size:.74rem;}
+  .trend-up{color:#2e7d32;}
+  .trend-down{color:#a14848;}
+
+  /* GRID PANELS */
+  .row-2{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-bottom:24px;}
+  .panel{background:#fff;border:1px solid var(--hairline);border-radius:16px;padding:24px;}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .panel-head h3{font-size:1rem;color:var(--maroon-deep);margin:0;}
+  .panel-action{font-size:.78rem;color:var(--maroon);cursor:pointer;}
+
+  /* FAKE BAR CHART */
+  .chart{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:10px;}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .bar{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--gold-soft),var(--gold));}
+  .bar-col span{font-size:.7rem;color:#8a7a7a;}
+
+  /* DONUT */
+  .donut-wrap{display:flex;align-items:center;gap:20px;}
+  .donut{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--maroon-deep) 0% 45%, var(--gold) 45% 72%, var(--gold-soft) 72% 90%, #e7d9d9 90% 100%);position:relative;flex-shrink:0;}
+  .donut::after{content:'';position:absolute;inset:18px;background:#fff;border-radius:50%;}
+  .legend{display:flex;flex-direction:column;gap:10px;font-size:.8rem;}
+  .legend-item{display:flex;align-items:center;gap:8px;}
+  .legend-dot{width:10px;height:10px;border-radius:50%;}
+
+  table{width:100%;border-collapse:collapse;}
+  th{text-align:left;font-size:.72rem;color:#8a7a7a;text-transform:uppercase;letter-spacing:.04em;padding-bottom:10px;border-bottom:1px solid var(--hairline);}
+  td{padding:13px 0;border-bottom:1px solid var(--hairline);font-size:.83rem;}
+  .row-thumb{width:32px;height:32px;border-radius:6px;background:linear-gradient(150deg,#f7eedb,#ecd9ab);display:inline-block;vertical-align:middle;margin-right:10px;}
+  .status-pill{font-size:.7rem;padding:4px 10px;border-radius:20px;}
+  .status-delivered{background:#e3f3e2;color:#2e7d32;}
+  .status-transit{background:#fdf1d8;color:#b8860b;}
+  .status-processing{background:#f0e6f5;color:#7b4ea0;}
+  .status-low{background:#fde2e2;color:#a14848;}
+
+  .btn-export{background:transparent;border:1px solid var(--maroon);color:var(--maroon);padding:9px 18px;border-radius:8px;font-size:.78rem;cursor:pointer;}
+  .btn-add{background:var(--maroon-deep);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:.78rem;cursor:pointer;}
+
+  @media(max-width:1100px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{display:none;}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .row-2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">Cloud <span>Admin</span></div>
+    <div class="nav-section">Overview</div>
+    <a class="nav-link active">📊 Dashboard</a>
+    <a class="nav-link">📈 Reports & Analytics</a>
+    <div class="nav-section">Catalog</div>
+    <a class="nav-link">💎 Product Management</a>
+    <a class="nav-link">🗂 Category Management</a>
+    <a class="nav-link">📦 Inventory Management</a>
+    <div class="nav-section">Sales</div>
+    <a class="nav-link">🧾 Order Management</a>
+    <a class="nav-link">👥 Customer Management</a>
+    <a class="nav-link">🏷 Coupon Management</a>
+    <div class="nav-section">Growth</div>
+    <a class="nav-link">🎁 Referral Management</a>
+    <a class="nav-link">₹ Wallet Management</a>
+    <a class="nav-link">🖼 Banner Management</a>
+    <div class="nav-section">System</div>
+    <a class="nav-link">⚙️ Settings</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1>Dashboard Overview</h1>
+      <div class="topbar-right">
+        <input class="search-bar" placeholder="Search orders, products...">
+        <div class="admin-pill"><div class="dot"></div> Admin · Riya</div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon">₹</div></div>
+        <div class="stat-label">Total Revenue (MTD)</div>
+        <div class="stat-value">₹18.4L</div>
+        <div class="stat-trend trend-up">▲ 12.3% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon">🧾</div></div>
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-value">1,284</div>
+        <div class="stat-trend trend-up">▲ 8.1% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon">👥</div></div>
+        <div class="stat-label">New Customers</div>
+        <div class="stat-value">312</div>
+        <div class="stat-trend trend-down">▼ 2.4% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon">🎁</div></div>
+        <div class="stat-label">Referral Payouts (MTD)</div>
+        <div class="stat-value">₹42,300</div>
+        <div class="stat-trend trend-up">▲ 19.6% vs last month</div>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="panel">
+        <div class="panel-head"><h3>Revenue — Last 7 Days</h3><span class="panel-action">Export ⬇</span></div>
+        <div class="chart">
+          <div class="bar-col"><div class="bar" style="height:62%;"></div><span>Mon</span></div>
+          <div class="bar-col"><div class="bar" style="height:78%;"></div><span>Tue</span></div>
+          <div class="bar-col"><div class="bar" style="height:54%;"></div><span>Wed</span></div>
+          <div class="bar-col"><div class="bar" style="height:90%;"></div><span>Thu</span></div>
+          <div class="bar-col"><div class="bar" style="height:70%;"></div><span>Fri</span></div>
+          <div class="bar-col"><div class="bar" style="height:100%;"></div><span>Sat</span></div>
+          <div class="bar-col"><div class="bar" style="height:86%;"></div><span>Sun</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Sales by Category</h3></div>
+        <div class="donut-wrap">
+          <div class="donut"></div>
+          <div class="legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--maroon-deep);"></div>Necklaces — 45%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--gold);"></div>Bridal Sets — 27%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--gold-soft);"></div>Earrings — 18%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#e7d9d9;"></div>Other — 10%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:24px;">
+      <div class="panel-head">
+        <h3>Recent Orders</h3>
+        <div style="display:flex;gap:10px;"><button class="btn-export">Export CSV</button></div>
+      </div>
+      <table>
+        <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th></tr>
+        <tr><td>#CF-908213</td><td>Amira Khan</td><td>Necklace Set + Earrings</td><td>₹54,800</td><td>UPI</td><td><span class="status-pill status-transit">In Transit</span></td></tr>
+        <tr><td>#CF-908201</td><td>Riya Sen</td><td>Diamond Ring</td><td>₹62,000</td><td>Card</td><td><span class="status-pill status-processing">Processing</span></td></tr>
+        <tr><td>#CF-908190</td><td>Neha Pillai</td><td>Temple Bangles</td><td>₹15,800</td><td>COD</td><td><span class="status-pill status-delivered">Delivered</span></td></tr>
+        <tr><td>#CF-908177</td><td>Sara Mehta</td><td>Pearl Earrings ×2</td><td>₹12,400</td><td>Wallet</td><td><span class="status-pill status-delivered">Delivered</span></td></tr>
+        <tr><td>#CF-908165</td><td>Tara Iyer</td><td>Bridal Choker</td><td>₹62,900</td><td>UPI</td><td><span class="status-pill status-processing">Processing</span></td></tr>
+      </table>
+    </div>
+
+    <div class="row-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Inventory Alerts</h3>
+          <button class="btn-add">+ Add Product</button>
+        </div>
+        <table>
+          <tr><th>Product</th><th>Stock</th><th>Status</th></tr>
+          <tr><td><span class="row-thumb"></span>Kundan Bridal Choker</td><td>3 units</td><td><span class="status-pill status-low">Low Stock</span></td></tr>
+          <tr><td><span class="row-thumb"></span>Ruby Studded Choker</td><td>0 units</td><td><span class="status-pill status-low">Out of Stock</span></td></tr>
+          <tr><td><span class="row-thumb"></span>Solitaire Diamond Ring</td><td>5 units</td><td><span class="status-pill status-low">Low Stock</span></td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Top Referrers</h3></div>
+        <table>
+          <tr><th>Customer</th><th>Referrals</th><th>Earned</th></tr>
+          <tr><td>Amira Khan</td><td>12</td><td>₹1,240</td></tr>
+          <tr><td>Priya Sharma</td><td>9</td><td>₹980</td></tr>
+          <tr><td>Meera Iyer</td><td>7</td><td>₹710</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

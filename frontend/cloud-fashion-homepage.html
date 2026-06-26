@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cloud Fashion — Timeless Jewellery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#D4AF37;
+    --gold-soft:#E8CD7A;
+    --maroon:#6D0F1A;
+    --maroon-deep:#4a0a12;
+    --ivory:#FAF8F3;
+    --white:#FFFFFF;
+    --ink:#222222;
+    --hairline: rgba(109,15,26,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Poppins',sans-serif;}
+  h1,h2,h3,.display{font-family:'Playfair Display',serif;}
+  .eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.08em;color:var(--maroon);font-size:1.05rem;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,248,243,0.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .header-inner{
+    max-width:1280px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--maroon);letter-spacing:.03em;}
+  .logo span{color:var(--gold);}
+  nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  nav a{color:var(--ink);text-decoration:none;font-size:.88rem;letter-spacing:.03em;position:relative;padding-bottom:4px;}
+  nav a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s ease;}
+  nav a:hover::after{width:100%;}
+  .header-icons{display:flex;gap:20px;align-items:center;}
+  .icon-btn{background:none;border:none;cursor:pointer;color:var(--maroon);font-size:1.1rem;position:relative;}
+  .badge{position:absolute;top:-6px;right:-8px;background:var(--gold);color:var(--maroon-deep);font-size:.6rem;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-weight:600;}
+  .login-pill{border:1px solid var(--maroon);color:var(--maroon);padding:7px 18px;border-radius:30px;font-size:.82rem;letter-spacing:.02em;cursor:pointer;background:transparent;transition:.3s;}
+  .login-pill:hover{background:var(--maroon);color:var(--white);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(212,175,55,0.18), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(109,15,26,0.15), transparent 45%),
+      linear-gradient(135deg, #fdf9ef 0%, #f3e9d6 45%, #f6e7d0 100%);
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background-image: radial-gradient(circle, rgba(109,15,26,0.06) 1px, transparent 1px);
+    background-size:26px 26px;opacity:.5;
+  }
+  .hero-content{position:relative;z-index:2;max-width:720px;padding:0 24px;}
+  .hero-content .eyebrow{display:block;margin-bottom:14px;}
+  .hero-content h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.15;margin:0 0 18px;color:var(--maroon-deep);font-weight:700;}
+  .hero-content p{font-size:1.05rem;color:#5a4a4a;max-width:520px;margin:0 auto 34px;line-height:1.7;}
+  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+    color:var(--maroon-deep);border:none;padding:14px 32px;border-radius:4px;
+    font-size:.9rem;letter-spacing:.05em;cursor:pointer;font-weight:600;
+    box-shadow:0 8px 24px rgba(212,175,55,0.35);transition:transform .25s ease;
+  }
+  .btn-gold:hover{transform:translateY(-2px);}
+  .btn-outline{
+    background:transparent;border:1px solid var(--maroon);color:var(--maroon);
+    padding:14px 32px;border-radius:4px;font-size:.9rem;letter-spacing:.05em;cursor:pointer;transition:.3s;
+  }
+  .btn-outline:hover{background:var(--maroon);color:var(--white);}
+
+  /* ===== SECTION SHELL ===== */
+  section.block{max-width:1280px;margin:0 auto;padding:90px 32px;}
+  .section-head{text-align:center;margin-bottom:50px;}
+  .section-head h2{font-size:2.2rem;color:var(--maroon-deep);margin:6px 0 0;}
+  .gold-rule{width:60px;height:2px;background:var(--gold);margin:18px auto 0;}
+
+  /* ===== CATEGORIES ===== */
+  .cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;}
+  .cat-card{
+    position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;
+    border:1px solid var(--hairline);
+  }
+  .cat-card .ph{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#efe2c4,#e3c98c);
+    font-family:'Playfair Display',serif;font-size:2.2rem;color:rgba(109,15,26,0.35);
+    transition:transform .5s ease;
+  }
+  .cat-card:hover .ph{transform:scale(1.08);}
+  .cat-card::after{
+    content:'';position:absolute;inset:8px;border:1px solid transparent;border-radius:10px;
+    transition:border-color .35s ease;pointer-events:none;
+  }
+  .cat-card:hover::after{border-color:var(--gold);}
+  .cat-label{
+    position:absolute;bottom:0;left:0;right:0;padding:14px 10px;text-align:center;
+    background:linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+    color:#fff;font-size:.85rem;letter-spacing:.03em;
+  }
+
+  /* ===== PRODUCT GRID ===== */
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  .prod-card{
+    background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--hairline);
+    transition:box-shadow .3s ease, transform .3s ease;
+  }
+  .prod-card:hover{box-shadow:0 18px 40px rgba(109,15,26,0.12);transform:translateY(-4px);}
+  .prod-img{aspect-ratio:1;background:linear-gradient(150deg,#f7eedb,#ecd9ab);display:flex;align-items:center;justify-content:center;color:rgba(109,15,26,0.3);font-family:'Playfair Display',serif;font-size:1.6rem;position:relative;}
+  .wish-btn{position:absolute;top:12px;right:12px;background:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--maroon);box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+  .prod-body{padding:18px;}
+  .prod-name{font-size:.95rem;font-weight:500;margin:0 0 6px;}
+  .stars{color:var(--gold);font-size:.8rem;margin-bottom:8px;}
+  .price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;}
+  .price{font-weight:600;color:var(--maroon-deep);}
+  .strike{color:#999;text-decoration:line-through;font-size:.82rem;}
+  .prod-actions{display:flex;gap:8px;}
+  .btn-sm-outline{flex:1;border:1px solid var(--maroon);background:transparent;color:var(--maroon);padding:9px;border-radius:4px;font-size:.78rem;cursor:pointer;transition:.3s;}
+  .btn-sm-outline:hover{background:var(--maroon);color:#fff;}
+  .btn-sm-gold{flex:1;border:none;background:var(--gold);color:var(--maroon-deep);padding:9px;border-radius:4px;font-size:.78rem;font-weight:600;cursor:pointer;}
+
+  /* ===== FEATURE STRIP ===== */
+  .feature-strip{background:linear-gradient(135deg,var(--maroon-deep),var(--maroon));}
+  .feature-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;}
+  .feature-item{text-align:center;color:var(--ivory);padding:10px;}
+  .feature-item .ic{font-size:1.6rem;color:var(--gold-soft);margin-bottom:10px;}
+  .feature-item p{font-size:.78rem;letter-spacing:.02em;margin:0;opacity:.9;}
+
+  /* ===== REFERRAL ===== */
+  .referral{
+    background:linear-gradient(135deg,#fff 0%, #fbf1d8 60%, #f3e2b3 100%);
+    border-radius:24px;padding:60px 50px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;
+    border:1px solid var(--hairline);
+  }
+  .referral h2{color:var(--maroon-deep);font-size:2rem;margin:8px 0 14px;}
+  .referral p{color:#6a5a4a;line-height:1.7;margin-bottom:26px;}
+  .levels{display:flex;gap:14px;margin-bottom:30px;flex-wrap:wrap;}
+  .level-chip{
+    background:#fff;border:1px solid var(--gold);border-radius:30px;padding:10px 18px;
+    font-size:.82rem;color:var(--maroon-deep);font-weight:500;
+  }
+  .level-chip b{color:var(--gold);}
+  .ref-card{
+    background:var(--maroon-deep);border-radius:18px;padding:30px;color:#fff;position:relative;overflow:hidden;
+  }
+  .ref-card::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:rgba(212,175,55,0.18);}
+  .ref-code-box{background:rgba(255,255,255,0.08);border:1px dashed var(--gold-soft);border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.1em;}
+  .share-row{display:flex;gap:10px;}
+  .share-row button{flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:10px;border-radius:8px;font-size:.78rem;cursor:pointer;}
+
+  /* ===== TESTIMONIALS ===== */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .test-card{background:#fff;border-radius:14px;padding:28px;border:1px solid var(--hairline);}
+  .test-top{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+  .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,var(--gold-soft),var(--gold));}
+  .test-card p{font-size:.9rem;line-height:1.7;color:#4a4a4a;margin:0 0 10px;}
+  .test-name{font-weight:600;font-size:.88rem;}
+  .test-purchase{font-size:.74rem;color:var(--maroon);}
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter{
+    background:var(--maroon-deep);border-radius:24px;padding:60px;text-align:center;color:#fff;
+  }
+  .newsletter h2{color:#fff;margin:8px 0 24px;}
+  .news-form{display:flex;max-width:440px;margin:0 auto;gap:10px;}
+  .news-form input{flex:1;padding:14px 18px;border-radius:30px;border:none;font-family:'Poppins';}
+  .news-form button{background:var(--gold);border:none;padding:14px 26px;border-radius:30px;color:var(--maroon-deep);font-weight:600;cursor:pointer;}
+
+  /* ===== FOOTER ===== */
+  footer{background:#1d0a0d;color:#d9c9c9;padding:70px 32px 30px;}
+  .footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:40px;}
+  .footer-grid h4{color:var(--gold-soft);font-size:.85rem;letter-spacing:.06em;margin-bottom:18px;text-transform:uppercase;}
+  .footer-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+  .footer-grid a{color:#d9c9c9;text-decoration:none;font-size:.85rem;}
+  .footer-grid a:hover{color:var(--gold-soft);}
+  .footer-brand .logo{color:var(--gold-soft);}
+  .footer-brand p{font-size:.85rem;line-height:1.7;color:#b8a3a3;margin-top:14px;max-width:280px;}
+  .footer-bottom{text-align:center;border-top:1px solid rgba(255,255,255,0.08);margin-top:50px;padding-top:24px;font-size:.78rem;color:#9c8888;}
+
+  @media(max-width:1024px){
+    nav{display:none;}
+    .cat-grid{grid-template-columns:repeat(3,1fr);}
+    .prod-grid{grid-template-columns:repeat(2,1fr);}
+    .feature-grid{grid-template-columns:repeat(3,1fr);}
+    .referral{grid-template-columns:1fr;}
+    .test-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:560px){
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .prod-grid{grid-template-columns:1fr 1fr;}
+    .feature-grid{grid-template-columns:1fr 1fr;}
+    .news-form{flex-direction:column;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Cloud <span>Fashion</span></div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#new">New Arrivals</a></li>
+        <li><a href="#best">Best Sellers</a></li>
+        <li><a href="#referral">Referral Program</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="header-icons">
+      <button class="icon-btn" title="Search">🔍</button>
+      <button class="icon-btn" title="Wishlist">♡<span class="badge">3</span></button>
+      <button class="icon-btn" title="Wallet">₹</button>
+      <button class="icon-btn" title="Cart">🛍<span class="badge">2</span></button>
+      <button class="login-pill">Login</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">Cloud Fashion · Since the art of adornment</span>
+    <h1>Timeless Jewellery Crafted For Every Occasion</h1>
+    <p>Discover handcrafted jewellery collections designed to celebrate beauty, elegance, and tradition.</p>
+    <div class="hero-btns">
+      <button class="btn-gold">Shop Collection</button>
+      <button class="btn-outline">Explore New Arrivals</button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="shop">
+  <div class="section-head">
+    <span class="eyebrow">Curated For You</span>
+    <h2>Featured Categories</h2>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card"><div class="ph">G</div><div class="cat-label">Gold Jewellery</div></div>
+    <div class="cat-card"><div class="ph">S</div><div class="cat-label">Silver Jewellery</div></div>
+    <div class="cat-card"><div class="ph">D</div><div class="cat-label">Diamond Jewellery</div></div>
+    <div class="cat-card"><div class="ph">B</div><div class="cat-label">Bridal Collection</div></div>
+    <div class="cat-card"><div class="ph">T</div><div class="cat-label">Temple Jewellery</div></div>
+  </div>
+</section>
+
+<section class="block" id="best">
+  <div class="section-head">
+    <span class="eyebrow">Loved By Our Customers</span>
+    <h2>Best Selling Products</h2>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div class="prod-img">Necklace<button class="wish-btn">♡</button></div>
+      <div class="prod-body">
+        <p class="prod-name">Maharani Gold Necklace Set</p>
+        <div class="stars">★★★★★ (128)</div>
+        <div class="price-row"><span class="price">₹48,500</span><span class="strike">₹54,000</span></div>
+        <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">Earrings<button class="wish-btn">♡</button></div>
+      <div class="prod-body">
+        <p class="prod-name">Pearl Drop Earrings</p>
+        <div class="stars">★★★★☆ (76)</div>
+        <div class="price-row"><span class="price">₹6,200</span><span class="strike">₹7,500</span></div>
+        <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">Bangles<button class="wish-btn">♡</button></div>
+      <div class="prod-body">
+        <p class="prod-name">Antique Temple Bangles</p>
+        <div class="stars">★★★★★ (94)</div>
+        <div class="price-row"><span class="price">₹15,800</span><span class="strike">₹18,200</span></div>
+        <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">Ring<button class="wish-btn">♡</button></div>
+      <div class="prod-body">
+        <p class="prod-name">Solitaire Diamond Ring</p>
+        <div class="stars">★★★★★ (210)</div>
+        <div class="price-row"><span class="price">₹62,000</span><span class="strike">₹70,000</span></div>
+        <div class="prod-actions"><button class="btn-sm-outline">Add To Cart</button><button class="btn-sm-gold">Buy Now</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature-strip">
+  <div class="block" style="padding:60px 32px;">
+    <div class="feature-grid">
+      <div class="feature-item"><div class="ic">✦</div><p>Premium Quality</p></div>
+      <div class="feature-item"><div class="ic">✦</div><p>Trusted Brand</p></div>
+      <div class="feature-item"><div class="ic">✦</div><p>Secure Payments</p></div>
+      <div class="feature-item"><div class="ic">✦</div><p>Fast Delivery</p></div>
+      <div class="feature-item"><div class="ic">✦</div><p>Easy Returns</p></div>
+      <div class="feature-item"><div class="ic">✦</div><p>24/7 Support</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="referral">
+  <div class="referral">
+    <div>
+      <span class="eyebrow">Referral & Wallet Rewards</span>
+      <h2>Invite Friends & Earn Rewards</h2>
+      <p>Share your referral code and earn wallet rewards every time a friend joins Cloud Fashion and shops with us.</p>
+      <div class="levels">
+        <div class="level-chip">Level 1 — <b>₹100</b></div>
+        <div class="level-chip">Level 2 — <b>₹50</b></div>
+        <div class="level-chip">Level 3 — <b>₹25</b></div>
+        <div class="level-chip">Level 4 — <b>₹10</b></div>
+      </div>
+      <div class="hero-btns" style="justify-content:flex-start;">
+        <button class="btn-gold">Join Referral Program</button>
+        <button class="btn-outline">View Rewards</button>
+      </div>
+    </div>
+    <div class="ref-card">
+      <p style="font-size:.78rem;letter-spacing:.06em;color:var(--gold-soft);margin:0 0 6px;">YOUR REFERRAL CODE</p>
+      <div class="ref-code-box"><span>CLOUD-AMIRA28</span><span style="cursor:pointer;">Copy</span></div>
+      <p style="font-size:.78rem;letter-spacing:.06em;color:var(--gold-soft);margin:0 0 10px;">SHARE VIA</p>
+      <div class="share-row">
+        <button>WhatsApp</button>
+        <button>Telegram</button>
+        <button>Facebook</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="section-head">
+    <span class="eyebrow">What They Say</span>
+    <h2>Customer Testimonials</h2>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-top"><div class="avatar"></div><div><div class="test-name">Priya Sharma</div><div class="stars">★★★★★</div></div></div>
+      <p>"The bridal set I ordered exceeded every expectation — the craftsmanship feels truly heirloom quality."</p>
+      <div class="test-purchase">Purchased: Maharani Gold Necklace Set</div>
+    </div>
+    <div class="test-card">
+      <div class="test-top"><div class="avatar"></div><div><div class="test-name">Anjali Reddy</div><div class="stars">★★★★★</div></div></div>
+      <p>"Delivery was fast and the packaging felt genuinely luxurious. Already earned my first referral reward!"</p>
+      <div class="test-purchase">Purchased: Pearl Drop Earrings</div>
+    </div>
+    <div class="test-card">
+      <div class="test-top"><div class="avatar"></div><div><div class="test-name">Meera Iyer</div><div class="stars">★★★★☆</div></div></div>
+      <p>"Beautiful temple jewellery — exactly what I needed for the festival season. Will be back for more."</p>
+      <div class="test-purchase">Purchased: Antique Temple Bangles</div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="newsletter">
+    <span class="eyebrow" style="color:var(--gold-soft);">Don't Miss Out</span>
+    <h2>Stay Updated With Cloud Fashion</h2>
+    <div class="news-form">
+      <input type="email" placeholder="Enter your email address">
+      <button>Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<footer id="about">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Cloud <span>Fashion</span></div>
+      <p>Handcrafted jewellery designed to celebrate beauty, elegance, and tradition — for every occasion in your life.</p>
+    </div>
+    <div><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Our Story</a></li><li><a href="#">Careers</a></li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="#">Rings</a></li><li><a href="#">Earrings</a></li><li><a href="#">Necklaces</a></li><li><a href="#">Bridal Collection</a></li></ul></div>
+    <div><h4>Customer</h4><ul><li><a href="#">My Account</a></li><li><a href="#">Wallet</a></li><li><a href="#">Referral Dashboard</a></li><li><a href="#">Orders</a></li></ul></div>
+    <div><h4>Support</h4><ul><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2026 Cloud Fashion. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
